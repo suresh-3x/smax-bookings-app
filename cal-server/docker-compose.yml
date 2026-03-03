@@ -1,0 +1,174 @@
+# Cal.com Self-Hosted Stack for SMax Bookings App
+# Full-featured deployment with Organizations enabled
+#
+# Usage:
+#   cp .env.example .env    # Then edit .env with your secrets
+#   docker compose up -d    # Start all services
+#   docker compose logs -f  # Watch logs
+#
+# Services:
+#   - database:   PostgreSQL 16 (port 5432)
+#   - redis:      Redis 7 (port 6379)
+#   - calcom:     Cal.com Web App (port 3000)
+#   - calcom-api: Cal.com API v2 (port 5555)
+#   - mailhog:    Local SMTP + Web UI (ports 1025/8025)
+#   - studio:     Prisma Studio DB admin (port 5556)
+
+volumes:
+  database-data:
+  redis-data:
+
+networks:
+  calcom-stack:
+    name: calcom-stack
+    driver: bridge
+
+services:
+  # ─── PostgreSQL Database ────────────────────────────────────────────────
+  database:
+    container_name: calcom-db
+    image: postgres:16-alpine
+    restart: unless-stopped
+    volumes:
+      - database-data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-calcom}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-calcom_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-calendso}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    networks:
+      - calcom-stack
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-calcom} -d ${POSTGRES_DB:-calendso}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ─── Redis Cache ────────────────────────────────────────────────────────
+  redis:
+    container_name: calcom-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - redis-data:/data
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    networks:
+      - calcom-stack
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ─── Cal.com Web Application ────────────────────────────────────────────
+  calcom:
+    container_name: calcom-web
+    image: calcom.docker.scarf.sh/calcom/cal.com
+    build:
+      context: ${CALCOM_SOURCE_DIR:-~/cal.com}
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_WEBAPP_URL: ${NEXT_PUBLIC_WEBAPP_URL:-http://localhost:3000}
+        NEXT_PUBLIC_API_V2_URL: ${NEXT_PUBLIC_API_V2_URL:-http://localhost:5555/api/v2}
+        NEXT_PUBLIC_LICENSE_CONSENT: ${NEXT_PUBLIC_LICENSE_CONSENT:-agree}
+        NEXT_PUBLIC_WEBSITE_TERMS_URL: ${NEXT_PUBLIC_WEBSITE_TERMS_URL}
+        NEXT_PUBLIC_WEBSITE_PRIVACY_POLICY_URL: ${NEXT_PUBLIC_WEBSITE_PRIVACY_POLICY_URL}
+        NEXT_PUBLIC_SINGLE_ORG_SLUG: ${NEXT_PUBLIC_SINGLE_ORG_SLUG}
+        ORGANIZATIONS_ENABLED: ${ORGANIZATIONS_ENABLED:-1}
+        CALCOM_TELEMETRY_DISABLED: ${CALCOM_TELEMETRY_DISABLED:-1}
+        NEXTAUTH_SECRET: ${NEXTAUTH_SECRET}
+        CALENDSO_ENCRYPTION_KEY: ${CALENDSO_ENCRYPTION_KEY}
+        DATABASE_URL: postgresql://${POSTGRES_USER:-calcom}:${POSTGRES_PASSWORD:-calcom_secret}@database:5432/${POSTGRES_DB:-calendso}
+        CSP_POLICY: ${CSP_POLICY}
+    restart: unless-stopped
+    networks:
+      - calcom-stack
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    env_file: .env
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-calcom}:${POSTGRES_PASSWORD:-calcom_secret}@database:5432/${POSTGRES_DB:-calendso}
+      - DATABASE_DIRECT_URL=postgresql://${POSTGRES_USER:-calcom}:${POSTGRES_PASSWORD:-calcom_secret}@database:5432/${POSTGRES_DB:-calendso}
+      - REDIS_URL=redis://redis:6379
+      - ORGANIZATIONS_ENABLED=1
+    depends_on:
+      database:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # ─── Cal.com API v2 (NestJS) ───────────────────────────────────────────
+  calcom-api:
+    container_name: calcom-api
+    build:
+      context: ${CALCOM_SOURCE_DIR:-~/cal.com}
+      dockerfile: apps/api/v2/Dockerfile
+      args:
+        DATABASE_URL: postgresql://${POSTGRES_USER:-calcom}:${POSTGRES_PASSWORD:-calcom_secret}@database:5432/${POSTGRES_DB:-calendso}
+        DATABASE_DIRECT_URL: postgresql://${POSTGRES_USER:-calcom}:${POSTGRES_PASSWORD:-calcom_secret}@database:5432/${POSTGRES_DB:-calendso}
+    restart: unless-stopped
+    networks:
+      - calcom-stack
+    ports:
+      - "${API_PORT:-5555}:${API_PORT:-5555}"
+    env_file: .env
+    environment:
+      - NODE_ENV=production
+      - API_PORT=${API_PORT:-5555}
+      - API_URL=${API_URL:-http://localhost:5555}
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-calcom}:${POSTGRES_PASSWORD:-calcom_secret}@database:5432/${POSTGRES_DB:-calendso}
+      - DATABASE_READ_URL=postgresql://${POSTGRES_USER:-calcom}:${POSTGRES_PASSWORD:-calcom_secret}@database:5432/${POSTGRES_DB:-calendso}
+      - DATABASE_WRITE_URL=postgresql://${POSTGRES_USER:-calcom}:${POSTGRES_PASSWORD:-calcom_secret}@database:5432/${POSTGRES_DB:-calendso}
+      - DATABASE_DIRECT_URL=postgresql://${POSTGRES_USER:-calcom}:${POSTGRES_PASSWORD:-calcom_secret}@database:5432/${POSTGRES_DB:-calendso}
+      - REDIS_URL=redis://redis:6379
+      - NEXTAUTH_SECRET=${NEXTAUTH_SECRET}
+      - JWT_SECRET=${JWT_SECRET}
+      - CALENDSO_ENCRYPTION_KEY=${CALENDSO_ENCRYPTION_KEY}
+      - CALCOM_SERVICE_ACCOUNT_ENCRYPTION_KEY=${CALCOM_SERVICE_ACCOUNT_ENCRYPTION_KEY}
+      - CALCOM_LICENSE_KEY=${CALCOM_LICENSE_KEY}
+      - API_KEY_PREFIX=${API_KEY_PREFIX:-cal_}
+      - WEB_APP_URL=${NEXT_PUBLIC_WEBAPP_URL:-http://localhost:3000}
+      - IS_E2E=false
+      - REWRITE_API_V2_PREFIX=1
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - IS_TEAM_BILLING_ENABLED=false
+      - STRIPE_API_KEY=${STRIPE_API_KEY:-sk_test_dummy}
+      - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET:-whsec_dummy}
+    depends_on:
+      database:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # ─── MailHog (Local Email Testing) ──────────────────────────────────────
+  mailhog:
+    container_name: calcom-mailhog
+    image: mailhog/mailhog:latest
+    restart: unless-stopped
+    networks:
+      - calcom-stack
+    ports:
+      - "${MAILHOG_SMTP_PORT:-1025}:1025"
+      - "${MAILHOG_UI_PORT:-8025}:8025"
+
+  # ─── Prisma Studio (DB Admin UI) ───────────────────────────────────────
+  # Optional: comment out in production
+  studio:
+    container_name: calcom-studio
+    image: calcom.docker.scarf.sh/calcom/cal.com
+    restart: unless-stopped
+    networks:
+      - calcom-stack
+    ports:
+      - "${STUDIO_PORT:-5556}:5555"
+    env_file: .env
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-calcom}:${POSTGRES_PASSWORD:-calcom_secret}@database:5432/${POSTGRES_DB:-calendso}
+      - DATABASE_DIRECT_URL=postgresql://${POSTGRES_USER:-calcom}:${POSTGRES_PASSWORD:-calcom_secret}@database:5432/${POSTGRES_DB:-calendso}
+    depends_on:
+      database:
+        condition: service_healthy
+    command: ["npx", "prisma", "studio"]

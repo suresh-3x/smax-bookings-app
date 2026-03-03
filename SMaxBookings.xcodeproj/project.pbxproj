@@ -1,0 +1,854 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 63;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		05C22AEF38454E0AA9F82D3A /* CalAPIEndpointTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 763EE93CBCA15B373687C836 /* CalAPIEndpointTests.swift */; };
+		0BDA5D7CF8981C595EE5A311 /* EventTypeDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF851D4BAA5D417B4F54B63B /* EventTypeDetailView.swift */; };
+		0FDC4998CC6DA89B60C309A6 /* SMaxBookingsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2F921F06BD7F8DCBAF3A934 /* SMaxBookingsApp.swift */; };
+		108633B6105FD9D3E8C62FEB /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2828170EB4F059A8FCD1B417 /* SettingsView.swift */; };
+		128EAD12180E4B7E4CD8E103 /* TeamDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F0ADFAF9F09AAC2F769F856 /* TeamDetailView.swift */; };
+		13D48109DD2FD5F971B45AE7 /* EventTypeFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2A7D5BBCA2A1D420FC4E0F0 /* EventTypeFormView.swift */; };
+		149A03C040B1652AD5B90E78 /* ScheduleFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89469AE337EA62F83F788101 /* ScheduleFormView.swift */; };
+		153DE1F5F663D2C0D6AF3678 /* BookingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4B1D01BCF206DFF0B8EC63A /* BookingsViewModel.swift */; };
+		156B38BA4C0251FD76A8269F /* BookingDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4E6479994CA3F965AADEF95 /* BookingDetailViewModel.swift */; };
+		1C9ECF174CEE49FBAF9D2A94 /* String+Validation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 655B807259B5E564D424E61F /* String+Validation.swift */; };
+		225811F39AE46AABD4630E6E /* HTTPMethod.swift in Sources */ = {isa = PBXBuildFile; fileRef = 724E83C39E3054FB4212D553 /* HTTPMethod.swift */; };
+		258F7526133120A25BC1E1CA /* SchedulesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40DE8614C7D33049DE1D74F0 /* SchedulesViewModel.swift */; };
+		2775CE4375B31347D5E6A818 /* StringValidationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5841AC1EB3265DE377517805 /* StringValidationTests.swift */; };
+		2906DE2DE23D3E5D0751FF4A /* TeamsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AC24CCB95E20B360B5E3581 /* TeamsListView.swift */; };
+		29202DF768378EFC905E1928 /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2BF4471CC411388B9509546 /* EmptyStateView.swift */; };
+		32C23A76E51C816EB162037A /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = C75AEE58C2CA85D9FC78F9A3 /* User.swift */; };
+		4481B475ADC91CFCA83B1771 /* AvailabilityGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 248F25E45B5F814C021EB025 /* AvailabilityGridView.swift */; };
+		473C89B4F8D73076F494CB52 /* TeamsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 996B7253D53BD3302B758E47 /* TeamsService.swift */; };
+		4A5FE8E9559B47E78FF1447F /* Booking.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4F6721B65D9697F11260F68 /* Booking.swift */; };
+		58B31B1C459F5B40A4493717 /* BookingsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03DA15C9095C2A31A12E9ECA /* BookingsListView.swift */; };
+		5A8829497B015F0300C83934 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 34A5786C6F85ECCE6AFAFCEA /* Assets.xcassets */; };
+		5F185524B00DA796C95843AC /* BookingRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0D3A9F9E21B383282A0D90 /* BookingRowView.swift */; };
+		61F34E7F14056DF4243F6325 /* Schedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 705D531342809F6C0BECEB92 /* Schedule.swift */; };
+		62B68F45E1321BF67BACFF7B /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 39ED2341DC5B28BC65124B3B /* Foundation.framework */; };
+		62C8C4070A218B040432A2A6 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04E6C5D68A94CBDB3A9EB56E /* OnboardingView.swift */; };
+		63FD375024739FA7FFB259AF /* EventTypesService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E33E100344E587A999E0D71F /* EventTypesService.swift */; };
+		651308417E2074DB516AB71B /* ScheduleDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2462B6305A9ED10E876403B1 /* ScheduleDetailView.swift */; };
+		69F5DFD8C3CB6F455FEE5235 /* View+Modifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E1EC787E0E174E339C27040 /* View+Modifiers.swift */; };
+		6A9198FB65F33D143C0D874C /* CalAPIError.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF267C96F33514B94CAF27AB /* CalAPIError.swift */; };
+		725A5DB21F4A02B194D22C28 /* ScheduleFormViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 437BE4AA02CCE4DF0961AD3C /* ScheduleFormViewModel.swift */; };
+		74291DB91A7E900E2B6CE805 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50C10C26B30D8C6DA02FE17F /* Constants.swift */; };
+		7960ECAB6E0B04B37AC607F8 /* ServerConfigurationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B05504D73B781EF163C77C68 /* ServerConfigurationView.swift */; };
+		7A803E319A2EAE632CD30BD9 /* LoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DD11CFDF71790686F95AFC7 /* LoadingView.swift */; };
+		7B05104C476BB2F928CEBA4E /* EventTypesListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DD6E70A8EB57A9F719E1D82 /* EventTypesListView.swift */; };
+		81860CA5A1070321D83AAF0E /* CalAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4496AA01441880B9DF37F8FD /* CalAPIClient.swift */; };
+		8571DD9647F15D11E1BAD996 /* ModelDecodingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFF6914D25757FB72720C84 /* ModelDecodingTests.swift */; };
+		86ACC68B2E24C439520DAF24 /* CalAPIEndpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8145A3EE5305E3348F24EB45 /* CalAPIEndpoint.swift */; };
+		8A8F7761B7B66BB4BEB1F55B /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CE7865F4EF7C0A8820300E5 /* SettingsViewModel.swift */; };
+		8C050C8EDE2CEB404D7D6D14 /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7364141FD46A500DC804B984 /* KeychainHelper.swift */; };
+		90FE4BAC5F4DA03233C2E252 /* APIResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1CBB5298BF4626E1BEB8BCC /* APIResponse.swift */; };
+		9126623CDDD28F5664910B09 /* EventTypeFormViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC586FB8AB39C74B0E7582B1 /* EventTypeFormViewModel.swift */; };
+		930553342A5AF044720DC97F /* ProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCC522862F49C1B0C11C1FBF /* ProfileViewModel.swift */; };
+		95DB5CEAECC3E99AB9BB5B7A /* Team.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65B1F8D64C453732FF163DF3 /* Team.swift */; };
+		AA4CF79DABC18A137EACE085 /* Date+Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0DABB5F84DEA16FCF45C427 /* Date+Formatting.swift */; };
+		ADCE3EC839242D6EC4A4EC37 /* CalAPIErrorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E404BAD1EAD5C6456DD899C /* CalAPIErrorTests.swift */; };
+		AE2FB094AC010F0588088EBD /* BookingsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 287CEF53D730ADEFDD1E293C /* BookingsService.swift */; };
+		B05EBFA1DBFDC002240B8447 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6462B5B9958053B5471D14D8 /* ContentView.swift */; };
+		B1B58CBBA08DEA1F6835EA77 /* ErrorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30A50939DCA60646A2F657F /* ErrorView.swift */; };
+		B213166E6D7632E410814E6F /* EventType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22C8CFA46478171494FF5AC2 /* EventType.swift */; };
+		B23F86F2EBE33F83C51B6403 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE7009C99E2AD0357721F8A3 /* DashboardView.swift */; };
+		B555EB45BB3C407E5896E923 /* BookingDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B4F24FEE281378EDFC087E6 /* BookingDetailView.swift */; };
+		BBFFBEDA1857BF77573C6E2B /* DashboardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 702D71BAF7D7AAF389D1989E /* DashboardViewModel.swift */; };
+		BC6E857823F9C9F9116C5910 /* UserService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52FF3762D0AC6BBA99F9CC59 /* UserService.swift */; };
+		BD60FBB40EA228EFED710323 /* EventTypesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BB7ABD331F35F3CBE820663 /* EventTypesViewModel.swift */; };
+		C9A14BBB5EDB40DAE1792E45 /* EventTypeRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26CC7FE0716249E745055D8C /* EventTypeRowView.swift */; };
+		CCD05484F3FA91E54C223803 /* SchedulesListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F138381714F4F530A65A340D /* SchedulesListView.swift */; };
+		CDE4DB18D417B1ED1D6B16E2 /* AnyCodable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B6C4DBE6E4BA4733475F408 /* AnyCodable.swift */; };
+		CE21FA1DBB32C03F20A0915C /* DateFormattingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11287C7400D5AC6521E19EA4 /* DateFormattingTests.swift */; };
+		DC2FFD7D828CAF6F33007E65 /* StatusBadgeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7498E322668F11205318B00E /* StatusBadgeView.swift */; };
+		DCD5C7B32ADCEB9449AF095C /* SchedulesService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F834156A5A9683B991477A0C /* SchedulesService.swift */; };
+		ECE880A934E3CA8D4A3F03D1 /* ServiceContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09326C0DFDCF061630968064 /* ServiceContainer.swift */; };
+		EDB476FC56D194FB125D2B16 /* Color+CalTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = D026FF71174F542258CDB681 /* Color+CalTheme.swift */; };
+		FB78A1E59617B2C9047C54D0 /* ScheduleRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BCC0E0B7BB508DD7AA05A96 /* ScheduleRowView.swift */; };
+		FCC2C9E3D04C1D89EA108FD6 /* AuthenticationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE33B937A82078669992D783 /* AuthenticationService.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A7695159A2B61E1158E5D562 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8292AA2D3D272B62A8EED30B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A12D4413FE005A7BCC5E8E61;
+			remoteInfo = SMaxBookings;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		03DA15C9095C2A31A12E9ECA /* BookingsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookingsListView.swift; sourceTree = "<group>"; };
+		04E6C5D68A94CBDB3A9EB56E /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		09326C0DFDCF061630968064 /* ServiceContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceContainer.swift; sourceTree = "<group>"; };
+		11287C7400D5AC6521E19EA4 /* DateFormattingTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DateFormattingTests.swift; sourceTree = "<group>"; };
+		1E404BAD1EAD5C6456DD899C /* CalAPIErrorTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CalAPIErrorTests.swift; sourceTree = "<group>"; };
+		22C8CFA46478171494FF5AC2 /* EventType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventType.swift; sourceTree = "<group>"; };
+		2462B6305A9ED10E876403B1 /* ScheduleDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleDetailView.swift; sourceTree = "<group>"; };
+		248F25E45B5F814C021EB025 /* AvailabilityGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvailabilityGridView.swift; sourceTree = "<group>"; };
+		26CC7FE0716249E745055D8C /* EventTypeRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventTypeRowView.swift; sourceTree = "<group>"; };
+		2828170EB4F059A8FCD1B417 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		287CEF53D730ADEFDD1E293C /* BookingsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookingsService.swift; sourceTree = "<group>"; };
+		34A5786C6F85ECCE6AFAFCEA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		39ED2341DC5B28BC65124B3B /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		3AC24CCB95E20B360B5E3581 /* TeamsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamsListView.swift; sourceTree = "<group>"; };
+		3DD6E70A8EB57A9F719E1D82 /* EventTypesListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventTypesListView.swift; sourceTree = "<group>"; };
+		3E1EC787E0E174E339C27040 /* View+Modifiers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+Modifiers.swift"; sourceTree = "<group>"; };
+		40DE8614C7D33049DE1D74F0 /* SchedulesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchedulesViewModel.swift; sourceTree = "<group>"; };
+		437BE4AA02CCE4DF0961AD3C /* ScheduleFormViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleFormViewModel.swift; sourceTree = "<group>"; };
+		4496AA01441880B9DF37F8FD /* CalAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalAPIClient.swift; sourceTree = "<group>"; };
+		4DB143564541A8D5903493BB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		50C10C26B30D8C6DA02FE17F /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
+		52FF3762D0AC6BBA99F9CC59 /* UserService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserService.swift; sourceTree = "<group>"; };
+		5841AC1EB3265DE377517805 /* StringValidationTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StringValidationTests.swift; sourceTree = "<group>"; };
+		5BB7ABD331F35F3CBE820663 /* EventTypesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventTypesViewModel.swift; sourceTree = "<group>"; };
+		5BCC0E0B7BB508DD7AA05A96 /* ScheduleRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleRowView.swift; sourceTree = "<group>"; };
+		5CE7865F4EF7C0A8820300E5 /* SettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewModel.swift; sourceTree = "<group>"; };
+		6462B5B9958053B5471D14D8 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		655B807259B5E564D424E61F /* String+Validation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+Validation.swift"; sourceTree = "<group>"; };
+		65B1F8D64C453732FF163DF3 /* Team.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Team.swift; sourceTree = "<group>"; };
+		6B4F24FEE281378EDFC087E6 /* BookingDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookingDetailView.swift; sourceTree = "<group>"; };
+		6F0ADFAF9F09AAC2F769F856 /* TeamDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamDetailView.swift; sourceTree = "<group>"; };
+		702D71BAF7D7AAF389D1989E /* DashboardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewModel.swift; sourceTree = "<group>"; };
+		705D531342809F6C0BECEB92 /* Schedule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Schedule.swift; sourceTree = "<group>"; };
+		724E83C39E3054FB4212D553 /* HTTPMethod.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPMethod.swift; sourceTree = "<group>"; };
+		7364141FD46A500DC804B984 /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
+		7498E322668F11205318B00E /* StatusBadgeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBadgeView.swift; sourceTree = "<group>"; };
+		763EE93CBCA15B373687C836 /* CalAPIEndpointTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CalAPIEndpointTests.swift; sourceTree = "<group>"; };
+		7A0D3A9F9E21B383282A0D90 /* BookingRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookingRowView.swift; sourceTree = "<group>"; };
+		8145A3EE5305E3348F24EB45 /* CalAPIEndpoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalAPIEndpoint.swift; sourceTree = "<group>"; };
+		89469AE337EA62F83F788101 /* ScheduleFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleFormView.swift; sourceTree = "<group>"; };
+		8B6C4DBE6E4BA4733475F408 /* AnyCodable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnyCodable.swift; sourceTree = "<group>"; };
+		8DD11CFDF71790686F95AFC7 /* LoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingView.swift; sourceTree = "<group>"; };
+		911CDD077B6DB4DEB1D7237D /* SMaxBookingsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SMaxBookingsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		996B7253D53BD3302B758E47 /* TeamsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamsService.swift; sourceTree = "<group>"; };
+		9FFF6914D25757FB72720C84 /* ModelDecodingTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ModelDecodingTests.swift; sourceTree = "<group>"; };
+		A2BF4471CC411388B9509546 /* EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStateView.swift; sourceTree = "<group>"; };
+		A4B1D01BCF206DFF0B8EC63A /* BookingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookingsViewModel.swift; sourceTree = "<group>"; };
+		AF267C96F33514B94CAF27AB /* CalAPIError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalAPIError.swift; sourceTree = "<group>"; };
+		B05504D73B781EF163C77C68 /* ServerConfigurationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerConfigurationView.swift; sourceTree = "<group>"; };
+		B4E6479994CA3F965AADEF95 /* BookingDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookingDetailViewModel.swift; sourceTree = "<group>"; };
+		BE33B937A82078669992D783 /* AuthenticationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthenticationService.swift; sourceTree = "<group>"; };
+		BF851D4BAA5D417B4F54B63B /* EventTypeDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventTypeDetailView.swift; sourceTree = "<group>"; };
+		C2F921F06BD7F8DCBAF3A934 /* SMaxBookingsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMaxBookingsApp.swift; sourceTree = "<group>"; };
+		C4F6721B65D9697F11260F68 /* Booking.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Booking.swift; sourceTree = "<group>"; };
+		C75AEE58C2CA85D9FC78F9A3 /* User.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = User.swift; sourceTree = "<group>"; };
+		D026FF71174F542258CDB681 /* Color+CalTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+CalTheme.swift"; sourceTree = "<group>"; };
+		D0DABB5F84DEA16FCF45C427 /* Date+Formatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Date+Formatting.swift"; sourceTree = "<group>"; };
+		D2A7D5BBCA2A1D420FC4E0F0 /* EventTypeFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventTypeFormView.swift; sourceTree = "<group>"; };
+		DCC522862F49C1B0C11C1FBF /* ProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModel.swift; sourceTree = "<group>"; };
+		DD16D688D05755A6BC392ECD /* SMaxBookings.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SMaxBookings.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E1CBB5298BF4626E1BEB8BCC /* APIResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIResponse.swift; sourceTree = "<group>"; };
+		E33E100344E587A999E0D71F /* EventTypesService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventTypesService.swift; sourceTree = "<group>"; };
+		EC586FB8AB39C74B0E7582B1 /* EventTypeFormViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventTypeFormViewModel.swift; sourceTree = "<group>"; };
+		EE7009C99E2AD0357721F8A3 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		F138381714F4F530A65A340D /* SchedulesListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchedulesListView.swift; sourceTree = "<group>"; };
+		F30A50939DCA60646A2F657F /* ErrorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorView.swift; sourceTree = "<group>"; };
+		F834156A5A9683B991477A0C /* SchedulesService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchedulesService.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E0378D4D87E56CEAB8A08280 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				62B68F45E1321BF67BACFF7B /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0234A5AF2B1230C485C40637 /* SMaxBookings */ = {
+			isa = PBXGroup;
+			children = (
+				2D697AC665579C7D8132D4BD /* App */,
+				E325A0E447B0595AC4DDE1C5 /* Extensions */,
+				83B8496B67B2547BA2A3D798 /* Models */,
+				1CA8AB9D853C2AB5C2439F12 /* Networking */,
+				5ABEEA5E2EC0878A986B4673 /* Resources */,
+				1112EEF50A937DCA31D09D93 /* Services */,
+				8E330DE0137ACF3F062E77DB /* Utilities */,
+				FACBBFD22330EB80003C0021 /* ViewModels */,
+				586AD1F9938022B0C0574E24 /* Views */,
+				4DB143564541A8D5903493BB /* Info.plist */,
+			);
+			path = SMaxBookings;
+			sourceTree = "<group>";
+		};
+		0DD44AEF608E6E6C2487795A /* Schedules */ = {
+			isa = PBXGroup;
+			children = (
+				248F25E45B5F814C021EB025 /* AvailabilityGridView.swift */,
+				2462B6305A9ED10E876403B1 /* ScheduleDetailView.swift */,
+				89469AE337EA62F83F788101 /* ScheduleFormView.swift */,
+				5BCC0E0B7BB508DD7AA05A96 /* ScheduleRowView.swift */,
+				F138381714F4F530A65A340D /* SchedulesListView.swift */,
+			);
+			path = Schedules;
+			sourceTree = "<group>";
+		};
+		1112EEF50A937DCA31D09D93 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				BE33B937A82078669992D783 /* AuthenticationService.swift */,
+				287CEF53D730ADEFDD1E293C /* BookingsService.swift */,
+				E33E100344E587A999E0D71F /* EventTypesService.swift */,
+				F834156A5A9683B991477A0C /* SchedulesService.swift */,
+				09326C0DFDCF061630968064 /* ServiceContainer.swift */,
+				996B7253D53BD3302B758E47 /* TeamsService.swift */,
+				52FF3762D0AC6BBA99F9CC59 /* UserService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		1683417A31334683A9B00CDD = {
+			isa = PBXGroup;
+			children = (
+				0234A5AF2B1230C485C40637 /* SMaxBookings */,
+				696DC0D3A720E59ADC254F9B /* Products */,
+				37144451BF133EED5E3DDA7B /* Frameworks */,
+				3B0E17A24798D56DC4AE7DB2 /* SMaxBookingsTests */,
+			);
+			sourceTree = "<group>";
+		};
+		1CA8AB9D853C2AB5C2439F12 /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				4496AA01441880B9DF37F8FD /* CalAPIClient.swift */,
+				8145A3EE5305E3348F24EB45 /* CalAPIEndpoint.swift */,
+				AF267C96F33514B94CAF27AB /* CalAPIError.swift */,
+				724E83C39E3054FB4212D553 /* HTTPMethod.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		2D697AC665579C7D8132D4BD /* App */ = {
+			isa = PBXGroup;
+			children = (
+				6462B5B9958053B5471D14D8 /* ContentView.swift */,
+				C2F921F06BD7F8DCBAF3A934 /* SMaxBookingsApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		36FC6E62EDC1AAD5A60CD4CA /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				04E6C5D68A94CBDB3A9EB56E /* OnboardingView.swift */,
+				B05504D73B781EF163C77C68 /* ServerConfigurationView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		37144451BF133EED5E3DDA7B /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				7489CCB2695139093195F43B /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		37853B6B666B89C70D2E29E2 /* Bookings */ = {
+			isa = PBXGroup;
+			children = (
+				6B4F24FEE281378EDFC087E6 /* BookingDetailView.swift */,
+				7A0D3A9F9E21B383282A0D90 /* BookingRowView.swift */,
+				03DA15C9095C2A31A12E9ECA /* BookingsListView.swift */,
+			);
+			path = Bookings;
+			sourceTree = "<group>";
+		};
+		3B0E17A24798D56DC4AE7DB2 /* SMaxBookingsTests */ = {
+			isa = PBXGroup;
+			children = (
+				1E404BAD1EAD5C6456DD899C /* CalAPIErrorTests.swift */,
+				9FFF6914D25757FB72720C84 /* ModelDecodingTests.swift */,
+				11287C7400D5AC6521E19EA4 /* DateFormattingTests.swift */,
+				5841AC1EB3265DE377517805 /* StringValidationTests.swift */,
+				763EE93CBCA15B373687C836 /* CalAPIEndpointTests.swift */,
+			);
+			path = SMaxBookingsTests;
+			sourceTree = "<group>";
+		};
+		3F3EBE60425A53BAE26139D2 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				2828170EB4F059A8FCD1B417 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		586AD1F9938022B0C0574E24 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				37853B6B666B89C70D2E29E2 /* Bookings */,
+				708CDB7680B20A04CBCE445C /* Dashboard */,
+				E06AF0AD3D954179C67FCCFD /* EventTypes */,
+				36FC6E62EDC1AAD5A60CD4CA /* Onboarding */,
+				0DD44AEF608E6E6C2487795A /* Schedules */,
+				3F3EBE60425A53BAE26139D2 /* Settings */,
+				B73B5E1D5ABFC7C22C41E854 /* Shared */,
+				7A615D801E37C194BD02EB4A /* Teams */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		5ABEEA5E2EC0878A986B4673 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				34A5786C6F85ECCE6AFAFCEA /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		696DC0D3A720E59ADC254F9B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				DD16D688D05755A6BC392ECD /* SMaxBookings.app */,
+				911CDD077B6DB4DEB1D7237D /* SMaxBookingsTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		708CDB7680B20A04CBCE445C /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				EE7009C99E2AD0357721F8A3 /* DashboardView.swift */,
+			);
+			path = Dashboard;
+			sourceTree = "<group>";
+		};
+		7489CCB2695139093195F43B /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				39ED2341DC5B28BC65124B3B /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		7A615D801E37C194BD02EB4A /* Teams */ = {
+			isa = PBXGroup;
+			children = (
+				6F0ADFAF9F09AAC2F769F856 /* TeamDetailView.swift */,
+				3AC24CCB95E20B360B5E3581 /* TeamsListView.swift */,
+			);
+			path = Teams;
+			sourceTree = "<group>";
+		};
+		83B8496B67B2547BA2A3D798 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				8B6C4DBE6E4BA4733475F408 /* AnyCodable.swift */,
+				E1CBB5298BF4626E1BEB8BCC /* APIResponse.swift */,
+				C4F6721B65D9697F11260F68 /* Booking.swift */,
+				22C8CFA46478171494FF5AC2 /* EventType.swift */,
+				705D531342809F6C0BECEB92 /* Schedule.swift */,
+				65B1F8D64C453732FF163DF3 /* Team.swift */,
+				C75AEE58C2CA85D9FC78F9A3 /* User.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		8E330DE0137ACF3F062E77DB /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				50C10C26B30D8C6DA02FE17F /* Constants.swift */,
+				7364141FD46A500DC804B984 /* KeychainHelper.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		B73B5E1D5ABFC7C22C41E854 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				A2BF4471CC411388B9509546 /* EmptyStateView.swift */,
+				F30A50939DCA60646A2F657F /* ErrorView.swift */,
+				8DD11CFDF71790686F95AFC7 /* LoadingView.swift */,
+				7498E322668F11205318B00E /* StatusBadgeView.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		E06AF0AD3D954179C67FCCFD /* EventTypes */ = {
+			isa = PBXGroup;
+			children = (
+				BF851D4BAA5D417B4F54B63B /* EventTypeDetailView.swift */,
+				D2A7D5BBCA2A1D420FC4E0F0 /* EventTypeFormView.swift */,
+				26CC7FE0716249E745055D8C /* EventTypeRowView.swift */,
+				3DD6E70A8EB57A9F719E1D82 /* EventTypesListView.swift */,
+			);
+			path = EventTypes;
+			sourceTree = "<group>";
+		};
+		E325A0E447B0595AC4DDE1C5 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				D026FF71174F542258CDB681 /* Color+CalTheme.swift */,
+				D0DABB5F84DEA16FCF45C427 /* Date+Formatting.swift */,
+				655B807259B5E564D424E61F /* String+Validation.swift */,
+				3E1EC787E0E174E339C27040 /* View+Modifiers.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		FACBBFD22330EB80003C0021 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				B4E6479994CA3F965AADEF95 /* BookingDetailViewModel.swift */,
+				A4B1D01BCF206DFF0B8EC63A /* BookingsViewModel.swift */,
+				702D71BAF7D7AAF389D1989E /* DashboardViewModel.swift */,
+				EC586FB8AB39C74B0E7582B1 /* EventTypeFormViewModel.swift */,
+				5BB7ABD331F35F3CBE820663 /* EventTypesViewModel.swift */,
+				DCC522862F49C1B0C11C1FBF /* ProfileViewModel.swift */,
+				437BE4AA02CCE4DF0961AD3C /* ScheduleFormViewModel.swift */,
+				40DE8614C7D33049DE1D74F0 /* SchedulesViewModel.swift */,
+				5CE7865F4EF7C0A8820300E5 /* SettingsViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3944904471B1EE43C17C9EB0 /* SMaxBookingsTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9BF6CA6FEC3F8414F67C0DF0 /* Build configuration list for PBXNativeTarget "SMaxBookingsTests" */;
+			buildPhases = (
+				051B26CEC5FE07432FC02EF8 /* Sources */,
+				E0378D4D87E56CEAB8A08280 /* Frameworks */,
+				7AD073DDCABABA15A4794284 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FB938A273932B72E3615154B /* PBXTargetDependency */,
+			);
+			name = SMaxBookingsTests;
+			productName = SMaxBookingsTests;
+			productReference = 911CDD077B6DB4DEB1D7237D /* SMaxBookingsTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A12D4413FE005A7BCC5E8E61 /* SMaxBookings */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BD9916BCBFA1D2BBC3767A1E /* Build configuration list for PBXNativeTarget "SMaxBookings" */;
+			buildPhases = (
+				895AA712038E5D04CB68A2A8 /* Sources */,
+				04F1773C28990E982E7538B8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SMaxBookings;
+			productName = SMaxBookings;
+			productReference = DD16D688D05755A6BC392ECD /* SMaxBookings.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8292AA2D3D272B62A8EED30B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2620;
+				TargetAttributes = {
+					A12D4413FE005A7BCC5E8E61 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 910D9DC8B939BE262187EE94 /* Build configuration list for PBXProject "SMaxBookings" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 1683417A31334683A9B00CDD;
+			minimizedProjectReferenceProxies = 1;
+			productRefGroup = 696DC0D3A720E59ADC254F9B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A12D4413FE005A7BCC5E8E61 /* SMaxBookings */,
+				3944904471B1EE43C17C9EB0 /* SMaxBookingsTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		04F1773C28990E982E7538B8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A8829497B015F0300C83934 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7AD073DDCABABA15A4794284 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		051B26CEC5FE07432FC02EF8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ADCE3EC839242D6EC4A4EC37 /* CalAPIErrorTests.swift in Sources */,
+				8571DD9647F15D11E1BAD996 /* ModelDecodingTests.swift in Sources */,
+				CE21FA1DBB32C03F20A0915C /* DateFormattingTests.swift in Sources */,
+				2775CE4375B31347D5E6A818 /* StringValidationTests.swift in Sources */,
+				05C22AEF38454E0AA9F82D3A /* CalAPIEndpointTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		895AA712038E5D04CB68A2A8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				90FE4BAC5F4DA03233C2E252 /* APIResponse.swift in Sources */,
+				CDE4DB18D417B1ED1D6B16E2 /* AnyCodable.swift in Sources */,
+				FCC2C9E3D04C1D89EA108FD6 /* AuthenticationService.swift in Sources */,
+				4481B475ADC91CFCA83B1771 /* AvailabilityGridView.swift in Sources */,
+				4A5FE8E9559B47E78FF1447F /* Booking.swift in Sources */,
+				B555EB45BB3C407E5896E923 /* BookingDetailView.swift in Sources */,
+				156B38BA4C0251FD76A8269F /* BookingDetailViewModel.swift in Sources */,
+				5F185524B00DA796C95843AC /* BookingRowView.swift in Sources */,
+				58B31B1C459F5B40A4493717 /* BookingsListView.swift in Sources */,
+				AE2FB094AC010F0588088EBD /* BookingsService.swift in Sources */,
+				153DE1F5F663D2C0D6AF3678 /* BookingsViewModel.swift in Sources */,
+				81860CA5A1070321D83AAF0E /* CalAPIClient.swift in Sources */,
+				86ACC68B2E24C439520DAF24 /* CalAPIEndpoint.swift in Sources */,
+				6A9198FB65F33D143C0D874C /* CalAPIError.swift in Sources */,
+				EDB476FC56D194FB125D2B16 /* Color+CalTheme.swift in Sources */,
+				74291DB91A7E900E2B6CE805 /* Constants.swift in Sources */,
+				B05EBFA1DBFDC002240B8447 /* ContentView.swift in Sources */,
+				B23F86F2EBE33F83C51B6403 /* DashboardView.swift in Sources */,
+				BBFFBEDA1857BF77573C6E2B /* DashboardViewModel.swift in Sources */,
+				AA4CF79DABC18A137EACE085 /* Date+Formatting.swift in Sources */,
+				29202DF768378EFC905E1928 /* EmptyStateView.swift in Sources */,
+				B1B58CBBA08DEA1F6835EA77 /* ErrorView.swift in Sources */,
+				B213166E6D7632E410814E6F /* EventType.swift in Sources */,
+				0BDA5D7CF8981C595EE5A311 /* EventTypeDetailView.swift in Sources */,
+				13D48109DD2FD5F971B45AE7 /* EventTypeFormView.swift in Sources */,
+				9126623CDDD28F5664910B09 /* EventTypeFormViewModel.swift in Sources */,
+				C9A14BBB5EDB40DAE1792E45 /* EventTypeRowView.swift in Sources */,
+				7B05104C476BB2F928CEBA4E /* EventTypesListView.swift in Sources */,
+				63FD375024739FA7FFB259AF /* EventTypesService.swift in Sources */,
+				BD60FBB40EA228EFED710323 /* EventTypesViewModel.swift in Sources */,
+				225811F39AE46AABD4630E6E /* HTTPMethod.swift in Sources */,
+				8C050C8EDE2CEB404D7D6D14 /* KeychainHelper.swift in Sources */,
+				7A803E319A2EAE632CD30BD9 /* LoadingView.swift in Sources */,
+				62C8C4070A218B040432A2A6 /* OnboardingView.swift in Sources */,
+				930553342A5AF044720DC97F /* ProfileViewModel.swift in Sources */,
+				0FDC4998CC6DA89B60C309A6 /* SMaxBookingsApp.swift in Sources */,
+				61F34E7F14056DF4243F6325 /* Schedule.swift in Sources */,
+				651308417E2074DB516AB71B /* ScheduleDetailView.swift in Sources */,
+				149A03C040B1652AD5B90E78 /* ScheduleFormView.swift in Sources */,
+				725A5DB21F4A02B194D22C28 /* ScheduleFormViewModel.swift in Sources */,
+				FB78A1E59617B2C9047C54D0 /* ScheduleRowView.swift in Sources */,
+				CCD05484F3FA91E54C223803 /* SchedulesListView.swift in Sources */,
+				DCD5C7B32ADCEB9449AF095C /* SchedulesService.swift in Sources */,
+				258F7526133120A25BC1E1CA /* SchedulesViewModel.swift in Sources */,
+				7960ECAB6E0B04B37AC607F8 /* ServerConfigurationView.swift in Sources */,
+				ECE880A934E3CA8D4A3F03D1 /* ServiceContainer.swift in Sources */,
+				108633B6105FD9D3E8C62FEB /* SettingsView.swift in Sources */,
+				8A8F7761B7B66BB4BEB1F55B /* SettingsViewModel.swift in Sources */,
+				DC2FFD7D828CAF6F33007E65 /* StatusBadgeView.swift in Sources */,
+				1C9ECF174CEE49FBAF9D2A94 /* String+Validation.swift in Sources */,
+				95DB5CEAECC3E99AB9BB5B7A /* Team.swift in Sources */,
+				128EAD12180E4B7E4CD8E103 /* TeamDetailView.swift in Sources */,
+				2906DE2DE23D3E5D0751FF4A /* TeamsListView.swift in Sources */,
+				473C89B4F8D73076F494CB52 /* TeamsService.swift in Sources */,
+				32C23A76E51C816EB162037A /* User.swift in Sources */,
+				BC6E857823F9C9F9116C5910 /* UserService.swift in Sources */,
+				69F5DFD8C3CB6F455FEE5235 /* View+Modifiers.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		FB938A273932B72E3615154B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = SMaxBookings;
+			target = A12D4413FE005A7BCC5E8E61 /* SMaxBookings */;
+			targetProxy = A7695159A2B61E1158E5D562 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0A30B436294616CE7511391C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SMaxBookings/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		394A746338404AD87A476118 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = M3M62UL5F8;
+				INFOPLIST_FILE = SMaxBookings/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Smax;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.smax.bookings;
+				PRODUCT_NAME = SMaxBookings;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		4A0C0BF5961A444DCB2082F4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.smax.bookings.tests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SMaxBookings.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SMaxBookings";
+			};
+			name = Debug;
+		};
+		90FCFD43E9E69B03BCFD07E0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = M3M62UL5F8;
+				INFOPLIST_FILE = SMaxBookings/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Smax;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.smax.bookings;
+				PRODUCT_NAME = SMaxBookings;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		BB53A03D82F03B55902775EA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SMaxBookings/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		BBAF561A6F7A5283D5655094 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.smax.bookings.tests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SMaxBookings.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SMaxBookings";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		910D9DC8B939BE262187EE94 /* Build configuration list for PBXProject "SMaxBookings" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0A30B436294616CE7511391C /* Debug */,
+				BB53A03D82F03B55902775EA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9BF6CA6FEC3F8414F67C0DF0 /* Build configuration list for PBXNativeTarget "SMaxBookingsTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BBAF561A6F7A5283D5655094 /* Release */,
+				4A0C0BF5961A444DCB2082F4 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BD9916BCBFA1D2BBC3767A1E /* Build configuration list for PBXNativeTarget "SMaxBookings" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				394A746338404AD87A476118 /* Debug */,
+				90FCFD43E9E69B03BCFD07E0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 8292AA2D3D272B62A8EED30B /* Project object */;
+}

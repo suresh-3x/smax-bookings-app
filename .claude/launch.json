@@ -1,0 +1,35 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "calcom-stack",
+      "runtimeExecutable": "docker",
+      "runtimeArgs": ["compose", "-f", "cal-server/docker-compose.yml", "up", "-d"],
+      "port": 3000
+    },
+    {
+      "name": "calcom-web",
+      "runtimeExecutable": "docker",
+      "runtimeArgs": ["start", "calcom-web"],
+      "port": 3000
+    },
+    {
+      "name": "calcom-db",
+      "runtimeExecutable": "docker",
+      "runtimeArgs": ["start", "calcom-db"],
+      "port": 5432
+    },
+    {
+      "name": "calcom-redis",
+      "runtimeExecutable": "docker",
+      "runtimeArgs": ["start", "calcom-redis"],
+      "port": 6379
+    },
+    {
+      "name": "calcom-api-v2",
+      "runtimeExecutable": "docker",
+      "runtimeArgs": ["start", "calcom-api"],
+      "port": 5555
+    }
+  ]
+}
