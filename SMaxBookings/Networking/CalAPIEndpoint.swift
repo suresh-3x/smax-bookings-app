@@ -29,10 +29,33 @@ enum CalAPIEndpoint {
     // Teams
     case listTeams(orgId: Int)
     case getTeam(orgId: Int, teamId: Int)
+    case listOrgMembers(orgId: Int)
 
     // Calendars
     case listCalendars
     case busyTimes(dateFrom: String, dateTo: String, timeZone: String)
+
+    // Workflows
+    case listWorkflows
+    case getWorkflow(id: Int)
+    case createWorkflow(body: CreateWorkflowRequest)
+    case updateWorkflow(id: Int, body: UpdateWorkflowRequest)
+    case deleteWorkflow(id: Int)
+
+    // Webhooks
+    case listWebhooks
+    case getWebhook(id: String)
+    case createWebhook(body: CreateWebhookRequest)
+    case updateWebhook(id: String, body: UpdateWebhookRequest)
+    case deleteWebhook(id: String)
+
+    // Out of Office
+    case listOutOfOffice
+    case createOutOfOffice(body: CreateOutOfOfficeRequest)
+    case deleteOutOfOffice(id: Int)
+
+    // Slots
+    case getSlots(eventTypeId: Int, startTime: String, endTime: String, timeZone: String)
 
     // MARK: - Path
 
@@ -76,10 +99,40 @@ enum CalAPIEndpoint {
             return "/v2/organizations/\(orgId)/teams"
         case .getTeam(let orgId, let teamId):
             return "/v2/organizations/\(orgId)/teams/\(teamId)"
+        case .listOrgMembers(let orgId):
+            return "/v2/organizations/\(orgId)/memberships"
         case .listCalendars:
             return "/v2/calendars"
         case .busyTimes:
             return "/v2/calendars/busy-times"
+        case .listWorkflows:
+            return "/v2/workflows"
+        case .getWorkflow(let id):
+            return "/v2/workflows/\(id)"
+        case .createWorkflow:
+            return "/v2/workflows"
+        case .updateWorkflow(let id, _):
+            return "/v2/workflows/\(id)"
+        case .deleteWorkflow(let id):
+            return "/v2/workflows/\(id)"
+        case .listWebhooks:
+            return "/v2/webhooks"
+        case .getWebhook(let id):
+            return "/v2/webhooks/\(id)"
+        case .createWebhook:
+            return "/v2/webhooks"
+        case .updateWebhook(let id, _):
+            return "/v2/webhooks/\(id)"
+        case .deleteWebhook(let id):
+            return "/v2/webhooks/\(id)"
+        case .listOutOfOffice:
+            return "/v2/out-of-office"
+        case .createOutOfOffice:
+            return "/v2/out-of-office"
+        case .deleteOutOfOffice(let id):
+            return "/v2/out-of-office/\(id)"
+        case .getSlots:
+            return "/v2/slots"
         }
     }
 
@@ -88,15 +141,20 @@ enum CalAPIEndpoint {
     var method: HTTPMethod {
         switch self {
         case .me, .listBookings, .getBooking, .listEventTypes, .getEventType,
-             .listSchedules, .getSchedule, .listTeams, .getTeam,
-             .listCalendars, .busyTimes:
+             .listSchedules, .getSchedule, .listTeams, .getTeam, .listOrgMembers,
+             .listCalendars, .busyTimes,
+             .listWorkflows, .getWorkflow,
+             .listWebhooks, .getWebhook,
+             .listOutOfOffice,
+             .getSlots:
             return .get
         case .cancelBooking, .confirmBooking, .declineBooking, .rescheduleBooking,
-             .createEventType, .createSchedule:
+             .createEventType, .createSchedule,
+             .createWorkflow, .createWebhook, .createOutOfOffice:
             return .post
-        case .updateEventType, .updateSchedule:
+        case .updateEventType, .updateSchedule, .updateWorkflow, .updateWebhook:
             return .patch
-        case .deleteEventType, .deleteSchedule:
+        case .deleteEventType, .deleteSchedule, .deleteWorkflow, .deleteWebhook, .deleteOutOfOffice:
             return .delete
         }
     }
@@ -130,6 +188,13 @@ enum CalAPIEndpoint {
                 URLQueryItem(name: "dateTo", value: dateTo),
                 URLQueryItem(name: "timeZone", value: timeZone)
             ]
+        case .getSlots(let eventTypeId, let startTime, let endTime, let timeZone):
+            return [
+                URLQueryItem(name: "eventTypeId", value: String(eventTypeId)),
+                URLQueryItem(name: "startTime", value: startTime),
+                URLQueryItem(name: "endTime", value: endTime),
+                URLQueryItem(name: "timeZone", value: timeZone)
+            ]
         default:
             return nil
         }
@@ -160,6 +225,16 @@ enum CalAPIEndpoint {
         case .createSchedule(let body):
             return try encoder.encode(body)
         case .updateSchedule(_, let body):
+            return try encoder.encode(body)
+        case .createWorkflow(let body):
+            return try encoder.encode(body)
+        case .updateWorkflow(_, let body):
+            return try encoder.encode(body)
+        case .createWebhook(let body):
+            return try encoder.encode(body)
+        case .updateWebhook(_, let body):
+            return try encoder.encode(body)
+        case .createOutOfOffice(let body):
             return try encoder.encode(body)
         default:
             return nil

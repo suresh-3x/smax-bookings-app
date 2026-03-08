@@ -1,4 +1,4 @@
-name: SMaxBookings
+name: SmaxBookings
 options:
   bundleIdPrefix: com.smax
   deploymentTarget:
@@ -11,29 +11,29 @@ settings:
   base:
     SWIFT_VERSION: "5.0"
     GENERATE_INFOPLIST_FILE: true
-    INFOPLIST_FILE: SMaxBookings/Info.plist
+    INFOPLIST_FILE: SmaxBookings/Info.plist
     MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: 1
     DEVELOPMENT_TEAM: ""
     CODE_SIGN_STYLE: Automatic
 
 targets:
-  SMaxBookings:
+  SmaxBookings:
     type: application
     platform: iOS
     deploymentTarget: "17.0"
     sources:
-      - path: SMaxBookings
+      - path: SmaxBookings
         excludes:
           - "Resources/Preview Content/**"
     resources:
-      - path: SMaxBookings/Resources/Assets.xcassets
-      - path: SMaxBookings/Info.plist
+      - path: SmaxBookings/Resources/Assets.xcassets
+      - path: SmaxBookings/Info.plist
         buildPhase: none
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.smax.bookings
-        PRODUCT_NAME: SMaxBookings
+        PRODUCT_NAME: SmaxBookings
         INFOPLIST_KEY_CFBundleDisplayName: Smax
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: true
         INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: true
@@ -43,7 +43,7 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         SWIFT_EMIT_LOC_STRINGS: true
-        INFOPLIST_FILE: SMaxBookings/Info.plist
+        INFOPLIST_FILE: SmaxBookings/Info.plist
       configs:
         Debug:
           SWIFT_OPTIMIZATION_LEVEL: "-Onone"
@@ -53,7 +53,20 @@ targets:
           SWIFT_COMPILATION_MODE: wholemodule
     scheme:
       testTargets:
-        - SMaxBookingsTests
+        - SmaxBookingsTests
       gatherCoverageData: false
       run:
-        executable: SMaxBookings
+        executable: SmaxBookings
+
+  SmaxBookingsTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: SmaxBookingsTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.smax.bookingsTests
+        PRODUCT_NAME: SmaxBookingsTests
+    dependencies:
+      - target: SmaxBookings

@@ -1,5 +1,5 @@
 import XCTest
-@testable import SMaxBookings
+@testable import SmaxBookings
 
 final class CalAPIEndpointTests: XCTestCase {
 

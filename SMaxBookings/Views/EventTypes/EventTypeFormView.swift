@@ -9,7 +9,10 @@ struct EventTypeFormView: View {
     var body: some View {
         Group {
             if let vm = wrapper.vm {
-                formContent(vm: vm)
+                // Pass vm to a child view that uses @ObservedObject so SwiftUI
+                // tracks vm's @Published properties and re-renders on every change.
+                // Without this, onChange/isValid/isSaving all see stale values.
+                EventTypeFormContent(vm: vm, dismiss: dismiss)
             } else {
                 LoadingView()
             }
@@ -22,23 +25,26 @@ struct EventTypeFormView: View {
             }
         }
     }
+}
 
-    @ViewBuilder
-    private func formContent(vm: EventTypeFormViewModel) -> some View {
+// MARK: - Form Content (observes vm directly)
+
+private struct EventTypeFormContent: View {
+    @ObservedObject var vm: EventTypeFormViewModel
+    let dismiss: DismissAction
+
+    var body: some View {
         Form {
             // Basic Info
             Section("Basic Information") {
-                TextField("Title", text: Binding(get: { vm.title }, set: { vm.title = $0 }))
+                TextField("Title", text: $vm.title)
                     .onChange(of: vm.title) { _, _ in
-                        if !vm.isEditing {
-                            vm.generateSlug()
-                        }
+                        if !vm.isEditing { vm.generateSlug() }
                     }
 
                 HStack {
-                    Text("/")
-                        .foregroundStyle(.secondary)
-                    TextField("slug", text: Binding(get: { vm.slug }, set: { vm.slug = $0 }))
+                    Text("/").foregroundStyle(.secondary)
+                    TextField("slug", text: $vm.slug)
                         .autocapitalization(.none)
                         .disableAutocorrection(true)
                 }
@@ -47,33 +53,34 @@ struct EventTypeFormView: View {
                     Text("Description")
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                    TextEditor(text: Binding(get: { vm.description }, set: { vm.description = $0 }))
+                    TextEditor(text: $vm.description)
                         .frame(minHeight: 80)
                 }
             }
 
-            // Timing
+            // Duration & Timing
             Section("Duration & Timing") {
-                Picker("Duration", selection: Binding(get: { vm.lengthInMinutes }, set: { vm.lengthInMinutes = $0 })) {
+                Picker("Duration", selection: $vm.lengthInMinutes) {
                     ForEach(EventTypeFormViewModel.durationOptions, id: \.self) { mins in
-                        Text(mins >= 60 ? "\(mins / 60)h\(mins % 60 > 0 ? " \(mins % 60)m" : "")" : "\(mins) min")
+                        Text(mins >= 60
+                             ? "\(mins / 60)h\(mins % 60 > 0 ? " \(mins % 60)m" : "")"
+                             : "\(mins) min")
                             .tag(mins)
                     }
                 }
 
                 Stepper("Buffer Before: \(vm.beforeEventBuffer) min",
-                        value: Binding(get: { vm.beforeEventBuffer }, set: { vm.beforeEventBuffer = $0 }),
-                        in: 0...120, step: 5)
+                        value: $vm.beforeEventBuffer, in: 0...120, step: 5)
 
                 Stepper("Buffer After: \(vm.afterEventBuffer) min",
-                        value: Binding(get: { vm.afterEventBuffer }, set: { vm.afterEventBuffer = $0 }),
-                        in: 0...120, step: 5)
+                        value: $vm.afterEventBuffer, in: 0...120, step: 5)
             }
 
             // Options
             Section("Options") {
-                Toggle("Hidden", isOn: Binding(get: { vm.hidden }, set: { vm.hidden = $0 }))
-                Toggle("Disable Guests", isOn: Binding(get: { vm.disableGuests }, set: { vm.disableGuests = $0 }))
+                Toggle("Hidden", isOn: $vm.hidden)
+                Toggle("Disable Guests", isOn: $vm.disableGuests)
+                Toggle("Requires Confirmation", isOn: $vm.requiresConfirmation)
             }
 
             // Error
@@ -81,6 +88,7 @@ struct EventTypeFormView: View {
                 Section {
                     Label(error, systemImage: "exclamationmark.triangle")
                         .foregroundStyle(.red)
+                        .font(.callout)
                 }
             }
         }
@@ -92,9 +100,7 @@ struct EventTypeFormView: View {
                 Button(vm.isEditing ? "Update" : "Create") {
                     Task {
                         await vm.save()
-                        if vm.didSaveSuccessfully {
-                            dismiss()
-                        }
+                        if vm.didSaveSuccessfully { dismiss() }
                     }
                 }
                 .disabled(!vm.isValid || vm.isSaving)
@@ -103,8 +109,7 @@ struct EventTypeFormView: View {
         .disabled(vm.isSaving)
         .overlay {
             if vm.isSaving {
-                Color.black.opacity(0.1)
-                    .ignoresSafeArea()
+                Color.black.opacity(0.1).ignoresSafeArea()
                 ProgressView("Saving...")
                     .padding()
                     .background(.ultraThinMaterial)
@@ -113,6 +118,8 @@ struct EventTypeFormView: View {
         }
     }
 }
+
+// MARK: - Wrapper
 
 @MainActor
 private final class EventTypeFormWrapper: ObservableObject {

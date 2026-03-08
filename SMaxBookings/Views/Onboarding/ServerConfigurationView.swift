@@ -11,7 +11,7 @@ struct ServerConfigurationView: View {
                     Text("Server URL")
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                    TextField("localhost:3000 or https://cal.example.com", text: $viewModel.baseURL)
+                    TextField("http://localhost:5555 or https://api.cal.example.com", text: $viewModel.baseURL)
                         .keyboardType(.URL)
                         .textContentType(.URL)
                         .autocapitalization(.none)
@@ -30,7 +30,7 @@ struct ServerConfigurationView: View {
             } header: {
                 Text("Connection")
             } footer: {
-                Text("Enter your self-hosted Cal.com server URL and API key. You can find your API key in Cal.com Settings > Developer > API Keys.")
+                Text("Enter the Cal.com API v2 URL (port 5555 for local) and your API key from Settings > Developer > API Keys.")
             }
 
             Section {

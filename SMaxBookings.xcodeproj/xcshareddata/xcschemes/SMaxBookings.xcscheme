@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Scheme
-   LastUpgradeVersion = "2620"
-   version = "1.3">
+   LastUpgradeVersion = "1500"
+   version = "1.7">
    <BuildAction
       parallelizeBuildables = "YES"
-      buildImplicitDependencies = "YES">
+      buildImplicitDependencies = "YES"
+      runPostActionsOnFailure = "NO">
       <BuildActionEntries>
          <BuildActionEntry
             buildForTesting = "YES"
@@ -14,24 +15,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "A12D4413FE005A7BCC5E8E61"
-               BuildableName = "SMaxBookings.app"
-               BlueprintName = "SMaxBookings"
-               ReferencedContainer = "container:SMaxBookings.xcodeproj">
-            </BuildableReference>
-         </BuildActionEntry>
-         <BuildActionEntry
-            buildForTesting = "YES"
-            buildForRunning = "NO"
-            buildForProfiling = "NO"
-            buildForArchiving = "NO"
-            buildForAnalyzing = "NO">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "3944904471B1EE43C17C9EB0"
-               BuildableName = "SMaxBookingsTests.xctest"
-               BlueprintName = "SMaxBookingsTests"
-               ReferencedContainer = "container:SMaxBookings.xcodeproj">
+               BlueprintIdentifier = "EC5E22C3DA16A3C26E939D01"
+               BuildableName = "SmaxBookings.app"
+               BlueprintName = "SmaxBookings"
+               ReferencedContainer = "container:SmaxBookings.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -40,19 +27,32 @@
       buildConfiguration = "Debug"
       selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
-      shouldUseLaunchSchemeArgsEnv = "YES">
+      shouldUseLaunchSchemeArgsEnv = "YES"
+      onlyGenerateCoverageForSpecifiedTargets = "NO">
+      <MacroExpansion>
+         <BuildableReference
+            BuildableIdentifier = "primary"
+            BlueprintIdentifier = "EC5E22C3DA16A3C26E939D01"
+            BuildableName = "SmaxBookings.app"
+            BlueprintName = "SmaxBookings"
+            ReferencedContainer = "container:SmaxBookings.xcodeproj">
+         </BuildableReference>
+      </MacroExpansion>
       <Testables>
          <TestableReference
-            skipped = "NO">
+            skipped = "NO"
+            parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "3944904471B1EE43C17C9EB0"
-               BuildableName = "SMaxBookingsTests.xctest"
-               BlueprintName = "SMaxBookingsTests"
-               ReferencedContainer = "container:SMaxBookings.xcodeproj">
+               BlueprintIdentifier = "B40C16790D51A7F5D55E742F"
+               BuildableName = "SmaxBookingsTests.xctest"
+               BlueprintName = "SmaxBookingsTests"
+               ReferencedContainer = "container:SmaxBookings.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
+      <CommandLineArguments>
+      </CommandLineArguments>
    </TestAction>
    <LaunchAction
       buildConfiguration = "Debug"
@@ -68,12 +68,14 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "A12D4413FE005A7BCC5E8E61"
-            BuildableName = "SMaxBookings.app"
-            BlueprintName = "SMaxBookings"
-            ReferencedContainer = "container:SMaxBookings.xcodeproj">
+            BlueprintIdentifier = "EC5E22C3DA16A3C26E939D01"
+            BuildableName = "SmaxBookings.app"
+            BlueprintName = "SmaxBookings"
+            ReferencedContainer = "container:SmaxBookings.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
+      <CommandLineArguments>
+      </CommandLineArguments>
    </LaunchAction>
    <ProfileAction
       buildConfiguration = "Release"
@@ -85,12 +87,14 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "A12D4413FE005A7BCC5E8E61"
-            BuildableName = "SMaxBookings.app"
-            BlueprintName = "SMaxBookings"
-            ReferencedContainer = "container:SMaxBookings.xcodeproj">
+            BlueprintIdentifier = "EC5E22C3DA16A3C26E939D01"
+            BuildableName = "SmaxBookings.app"
+            BlueprintName = "SmaxBookings"
+            ReferencedContainer = "container:SmaxBookings.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
+      <CommandLineArguments>
+      </CommandLineArguments>
    </ProfileAction>
    <AnalyzeAction
       buildConfiguration = "Debug">

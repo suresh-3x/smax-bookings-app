@@ -39,12 +39,15 @@ echo ""
 read -p "Enter user ID to generate API key for: " USER_ID
 
 # Generate a random API key
-API_KEY="cal_$(openssl rand -hex 16)"
-HASHED_KEY=$(echo -n "$API_KEY" | sha256sum | cut -d' ' -f1)
+# Cal.com API v2 strips the "cal_" prefix before hashing (see lib/api-key/index.ts)
+# so we must hash only the part after the prefix.
+KEY_SUFFIX="$(openssl rand -hex 16)"
+API_KEY="cal_${KEY_SUFFIX}"
+HASHED_KEY=$(echo -n "$KEY_SUFFIX" | shasum -a 256 | cut -d' ' -f1)
 
 # Insert the API key
 docker compose exec -T database psql -U "$DB_USER" -d "$DB_NAME" -c \
-    "INSERT INTO \"ApiKey\" (id, \"userId\", note, \"hashedKey\", \"expiresAt\", \"createdAt\") VALUES ('$(openssl rand -hex 12)', $USER_ID, 'SMax Bookings App', '$HASHED_KEY', NOW() + INTERVAL '1 year', NOW());" 2>/dev/null
+    "INSERT INTO \"ApiKey\" (id, \"userId\", note, \"hashedKey\", \"expiresAt\", \"createdAt\") VALUES ('$(openssl rand -hex 12)', $USER_ID, 'Smax Bookings App', '$HASHED_KEY', NOW() + INTERVAL '1 year', NOW());" 2>/dev/null
 
 echo ""
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
@@ -53,7 +56,7 @@ echo "━━━━━━━━━━━━━━━━━━━━━━━━�
 echo ""
 echo "  Your API Key: $API_KEY"
 echo ""
-echo "  Use this in the SMax Bookings iOS app:"
+echo "  Use this in the Smax Bookings iOS app:"
 echo "    Server URL: http://localhost:5555"
 echo "    API Key:    $API_KEY"
 echo ""

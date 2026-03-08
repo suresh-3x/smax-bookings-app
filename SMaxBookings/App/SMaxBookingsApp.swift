@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct SMaxBookingsApp: App {
+struct SmaxBookingsApp: App {
     @StateObject private var authService = AuthenticationService()
 
     var body: some Scene {

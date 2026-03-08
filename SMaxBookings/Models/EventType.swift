@@ -83,6 +83,9 @@ struct CreateEventTypeRequest: Encodable, Sendable {
     var beforeEventBuffer: Int?
     var afterEventBuffer: Int?
     var disableGuests: Bool?
+    var requiresConfirmation: Bool?
+    var seats: EventTypeSeats?
+    var recurrence: EventTypeRecurrence?
 }
 
 struct UpdateEventTypeRequest: Encodable, Sendable {
@@ -97,4 +100,8 @@ struct UpdateEventTypeRequest: Encodable, Sendable {
     var beforeEventBuffer: Int?
     var afterEventBuffer: Int?
     var disableGuests: Bool?
+    var requiresConfirmation: Bool?
+    var seats: EventTypeSeats?
+    var recurrence: EventTypeRecurrence?
+    var locations: [EventTypeLocation]?
 }
